@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plato a plato por el Perú</title>
+<meta name="claude:search" content="Juego educativo de preguntas con alternativas sobre el Perú para niños de primaria: historia, geografía, comida, deporte y símbolos patrios. Cada acierto sirve una parte de un plato típico dibujado y pinta un trozo de la bandera; son 10 platos con su explicación e historia. Fondo amarillo ají y morado maíz. Trivia, quiz infantil, juego de preguntas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plato a plato"><meta name="theme-color" content="#4a1450">
+<script>if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc52b,#2c0b2e);--ink:light-dark(#3a0f3c,#ffeec2);--deep:light-dark(#4a1450,#1b051d);--card:light-dark(#fff,#451a48);--cardink:light-dark(#331034,#fff3d8);--soft:light-dark(#fff0c4,#5a285d);--line:light-dark(#4a1450,#a06ca3);--red:#d91023;--ok:light-dark(#12703f,#1c8a50);--okbg:light-dark(#dcf5e3,#14462c);--nobg:light-dark(#ffe3d6,#6b2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 ui-rounded,"Arial Rounded MT Bold","Nunito","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,summary:focus-visible{outline:4px solid #1a8fe0;outline-offset:3px}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--deep);color:#fff3d8;padding-top:env(safe-area-inset-top,0px)}
+header .in{display:flex;align-items:center;gap:10px;padding-block:10px}
+h1{flex:1;font-size:clamp(20px,3.6vw,32px);color:#ffc52b}
+.ic{height:44px;padding:0 14px;border:2px solid #ffffff55;border-radius:22px;background:none;color:#fff3d8;font-size:15px}
+.greca{height:14px;background:var(--red);background-image:conic-gradient(from 135deg at 50% 0,#ffc52b 90deg,#0000 0),conic-gradient(from -45deg at 50% 100%,#1aa3a3 90deg,#0000 0);background-size:28px 14px,28px 14px;background-position:0 0,14px 0}
+main{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;padding-block:18px;align-items:start}
+.mesa{position:relative;border-radius:22px;overflow:hidden;padding:14px;background:repeating-linear-gradient(90deg,#b80f4a 0 26px,#8f0b3c 26px 30px,#f2780c 30px 42px,#ffd34d 42px 46px,#17908f 46px 62px,#ffd34d 62px 66px,#f2780c 66px 78px,#8f0b3c 78px 82px,#b80f4a 82px 108px,#5d1765 108px 132px)}
+.flag{display:block;width:min(56%,290px);margin:0 auto;filter:none}
+#plate{display:block;width:100%;max-height:52vh;margin-top:6px}
+.parts{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.parts li{background:#fff;color:#331034;border-radius:12px;padding:7px 6px;font-size:14px;line-height:1.2;text-align:center;display:grid;place-items:center;opacity:.82}
+.parts li.y{background:#12703f;color:#fff;opacity:1}
+.card{background:var(--card);color:var(--cardink);border-radius:22px;padding:clamp(16px,2.4vw,26px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tag{color:#fff;border-radius:16px;padding:4px 14px;font-size:15px}
+.card h2{font-size:clamp(22px,2.9vw,31px)}
+.lv{font-size:15px;margin-bottom:10px}
+.say{height:44px;border:2px solid var(--line);border-radius:22px;background:none;padding:0 16px;font-size:15px}
+.ops{display:grid;gap:10px;margin-top:16px}
+.ops button{min-height:58px;text-align:left;padding:10px 16px;border-radius:16px;border:3px solid var(--line);background:var(--soft);font-size:18px;line-height:1.25;box-shadow:0 4px 0 var(--line)}
+.ops button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ops button:disabled{color:inherit;cursor:default;box-shadow:none;transform:none}
+.ops .good{background:#12703f;border-color:#12703f;color:#fff!important}
+.ops .bad{background:var(--nobg);border-style:dashed;text-decoration:line-through}
+.ops .dim{opacity:.5}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;background:var(--okbg)}
+.fb.no{background:var(--nobg)}
+.fb b{display:block;font-size:20px;font-weight:900}
+.go{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:18px;background:var(--red);color:#fff;font-size:20px;font-weight:900;box-shadow:0 5px 0 #8c0816}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c0816}
+.go.alt{background:none;color:inherit;border:3px solid var(--line);box-shadow:none}
+.info h3{font-size:19px;margin:16px 0 4px}
+.info p{font-weight:500}
+.info .lead{margin-top:10px;font-size:18px}
+.dato{background:var(--soft);border-radius:16px;padding:12px 16px;margin-top:16px}
+.dato h3{margin-top:0}
+.carta{background:var(--deep);color:#fff3d8;padding-block:22px calc(26px + env(safe-area-inset-bottom,0px))}
+.carta h2{font-size:24px;margin-bottom:12px}
+#album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#album button{border:0;border-radius:16px;padding:8px 6px 10px;background:#ffffff14;color:#fff3d8;font-size:14px;line-height:1.2}
+#album button:disabled{cursor:default}
+#album .done{background:#ffc52b;color:#331034}
+#album .now{box-shadow:inset 0 0 0 3px #ffc52b}
+#album svg{display:block;width:100%;margin-bottom:4px}
+.ghost *{fill:#3a0f3c12!important;stroke:#3a0f3c66!important;stroke-width:1.6!important;stroke-dasharray:5 4}
+.ghost .ln{fill:none!important}.ghost .sh,.ghost .hi{display:none}
+.sh *{fill:#2b0a10!important}.sh .ln{fill:none!important;stroke:#2b0a10!important}
+.pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-origin:200px 190px}
+.paint{animation:paint .9s ease-out both;transform-box:fill-box;transform-origin:left}
+@keyframes pop{from{transform:translateY(-70px) scale(.5);opacity:0}}
+@keyframes paint{from{transform:scaleX(0)}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.conf i{position:absolute;top:-20px;width:11px;height:17px;animation:fall 3.2s linear both}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+dialog{border:0;border-radius:22px;padding:22px;width:min(560px,calc(100vw - 32px));max-height:88vh;overflow:auto;background:var(--card);color:var(--cardink)}
+dialog::backdrop{background:#1b051dcc}
+body.fin main{grid-template-columns:minmax(0,1fr);max-width:860px}
+body.fin .flag{width:100%}body.fin #plate,body.fin .parts{display:none}
+.rep{padding-left:20px;margin:6px 0 0;font-weight:500}.rep li{margin-bottom:8px}
+@media(max-width:640px){
+main,body.fin main{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:12px}
+.mesa{padding:10px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4px 10px;align-items:center}
+body.fin .mesa{display:block}
+.flag{width:100%}#plate{margin:0;max-height:none}.parts{grid-column:1/-1;margin:0}
+.parts li{font-size:13px;padding:5px 4px}
+.ops{gap:9px;margin-top:12px}.ops button{min-height:52px;font-size:17px}
+#album{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ic{padding:0 11px}
+}
+@media(prefers-reduced-motion:reduce){.pop,.paint{animation:none}.conf{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Plato a plato por el Perú</h1><button class="ic" id="snd" aria-pressed="true">Sonido: sí</button><button class="ic" id="rst">Reiniciar</button></div><div class="greca"></div></header>
+<main class="in">
+<section class="mesa" aria-label="Tu bandera y tu plato">
+<svg class="flag" id="flag" viewBox="0 0 312 208" role="img" aria-label="Bandera del Perú"></svg>
+<svg id="plate" viewBox="0 25 400 340" role="img"></svg>
+<ul class="parts" id="parts"></ul>
+</section>
+<section class="card" id="panel" aria-live="polite"></section>
+</main>
+<section class="carta"><div class="in"><h2>Tu carta de platos</h2><div id="album"></div></div></section>
+<dialog id="dlg"></dialog>
+<div class="conf" id="conf"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CAT={H:['Historia','#a3262f'],G:['Geografía','#0b6b70'],C:['Comida','#a84a00'],D:['Deporte','#2458a8'],S:['Cultura','#7a2a86']};
+
+/* ---------- Preguntas: [curso, pregunta, [correcta, otra, otra], explicación] ---------- */
+const L=[
+{n:'Ceviche',t:'La Costa y el mar',p:['Pescado con limón','Cebolla y ají','Camote y choclo'],
+ q:'Trozos de pescado fresco bañados en jugo de limón, con sal, ají y cebolla. Se acompaña con camote, choclo y cancha.',
+ h:'Hace unos 2000 años, los moches de la costa norte ya comían pescado crudo; se cree que lo preparaban con jugo de tumbo, una fruta ácida. El limón y la cebolla llegaron después, con los españoles.',
+ d:'En 2023 la UNESCO reconoció al ceviche peruano como Patrimonio Cultural Inmaterial de la Humanidad.',
+ k:[['G','¿Cuáles son las tres regiones naturales más conocidas del Perú?',['Costa, Sierra y Selva','Norte, Centro y Sur','Playa, Lago y Nevado'],'La Costa está junto al mar, la Sierra en la cordillera de los Andes y la Selva en la Amazonía.'],
+ ['G','¿Qué océano baña la costa del Perú?',['Océano Pacífico','Océano Atlántico','Océano Índico'],'Toda nuestra costa mira al océano Pacífico. También se le llama Mar de Grau, en honor a Miguel Grau.'],
+ ['G','¿Qué corriente de agua fría ayuda a que nuestro mar tenga tantos peces?',['La corriente de Humboldt','La corriente del Golfo','La corriente del Amazonas'],'La corriente de Humboldt, o corriente peruana, trae aguas frías llenas de alimento para los peces.'],
+ ['C','¿Qué ingrediente pone blanco y firme al pescado del ceviche?',['El limón','El azúcar','La leche'],'El ácido del limón cambia el pescado y parece que lo cocinara, ¡pero sin usar fuego!'],
+ ['G','¿Cuál es la capital del Perú?',['Lima','Arequipa','Trujillo'],'Lima es la capital y la ciudad con más habitantes del país. Está en la Costa.'],
+ ['D','Sofía Mulánovich fue campeona mundial en 2004. ¿Qué deporte practica?',['Surf, o tabla','Tenis','Ciclismo'],'Sofía corrió las mejores olas del mundo y fue la primera peruana campeona mundial de surf.']]},
+{n:'Pachamanca',t:'La Sierra y los primeros peruanos',p:['Papas y camotes','Carnes','Humitas y habas'],
+ q:'Carnes, papas, camotes, habas y humitas que se cocinan juntas bajo la tierra, sobre piedras muy calientes, con hierbas como el huacatay.',
+ h:'Su nombre viene del quechua: pacha es tierra y manka es olla, o sea «olla de tierra». Cocinar con piedras calientes es una costumbre andina muy antigua, anterior a los incas, y también una forma de agradecer a la Pachamama, la Madre Tierra.',
+ d:'Para prepararla trabaja toda la familia: unos calientan las piedras, otros tapan el hoyo con hojas y tierra.',
+ k:[['H','¿Cómo conseguían su comida los primeros pobladores del Perú?',['Cazando y recolectando','Comprando en mercados','Criando vacas'],'Eran nómadas: se mudaban de un lugar a otro buscando animales para cazar y frutos para recolectar.'],
+ ['H','¿Cuál es la ciudad más antigua que se conoce en el Perú y en América?',['Caral','Machu Picchu','Chan Chan'],'Caral tiene unos 5000 años y está al norte de Lima. Sus habitantes construyeron pirámides y tocaban flautas.'],
+ ['H','¿Qué cultura construyó un templo de piedra con pasadizos y cabezas clavas en Áncash?',['Chavín','Nasca','Chimú'],'En el templo de Chavín de Huántar está el Lanzón, una gran escultura de piedra dentro de un pasadizo.'],
+ ['G','¿Qué gran cadena de montañas cruza la Sierra del Perú?',['La cordillera de los Andes','Los Alpes','El Himalaya'],'Los Andes recorren Sudamérica. En el Perú está el Huascarán, nuestro nevado más alto, con más de 6700 metros.'],
+ ['C','¿Dónde se cocina la pachamanca?',['Bajo la tierra, con piedras calientes','En una sartén con aceite','En una olla con leche'],'Se hace un hoyo, se ponen piedras muy calientes y los alimentos, y se tapa todo con hojas y tierra.'],
+ ['D','Gladys Tejeda ganó el oro en los Juegos Panamericanos de Lima 2019. ¿En qué prueba?',['Maratón','Natación','Boxeo'],'La maratón es una carrera de 42 kilómetros. Gladys es de Junín y se entrenó en la altura de los Andes.']]},
+{n:'Juane',t:'La Selva amazónica',p:['Hoja de bijao','Arroz con palillo','Huevo, pollo y aceituna'],
+ q:'Arroz amarillo con pollo, huevo y aceituna, envuelto en hojas de bijao y hervido. ¡Es como abrir un regalo!',
+ h:'Su nombre recuerda a San Juan Bautista. En la Amazonía se come sobre todo el 24 de junio, en la fiesta de San Juan, cuando las familias van a bañarse al río.',
+ d:'La hoja de bijao sirve de envoltura y de plato, y además le da su aroma al arroz. ¡Empaque natural!',
+ k:[['G','¿Cuál es el río más caudaloso del mundo, que pasa por nuestra Selva?',['El Amazonas','El Rímac','El Nilo'],'Caudaloso significa que lleva muchísima agua. El Amazonas lleva más que cualquier otro río del planeta.'],
+ ['G','¿Cuál es el departamento más grande del Perú?',['Loreto','Tumbes','Lima'],'Loreto está en la Selva y ocupa más de la cuarta parte del país. Su capital es Iquitos.'],
+ ['G','¿Para qué se creó el Parque Nacional del Manu?',['Para proteger animales y plantas','Para construir edificios','Para hacer carreras de autos'],'En el Manu viven jaguares, nutrias gigantes y cientos de tipos de aves. Es un área natural protegida.'],
+ ['S','¿Cuál de estos pueblos originarios vive en la Amazonía?',['Los asháninkas','Los uros','Los aimaras'],'Los asháninkas son el pueblo amazónico más numeroso del Perú. Los uros y los aimaras viven cerca del lago Titicaca.'],
+ ['C','¿Con qué se envuelve el juane?',['Con hojas de bijao','Con papel de regalo','Con una tortilla'],'El bijao es una planta de la Selva con hojas grandes y resistentes.'],
+ ['D','Después de 36 años, ¿a qué Mundial de fútbol volvió la selección peruana?',['Rusia 2018','Brasil 2014','Francia 1998'],'Perú no iba a un Mundial desde España 1982. En Rusia 2018 le ganó 2 a 0 a Australia.']]},
+{n:'Arroz con pato',t:'Las grandes culturas antiguas',p:['Arroz verde','Pierna de pato','Sarsa criolla'],
+ q:'Arroz cocinado con culantro, que lo pinta de verde, servido con una presa de pato muy tierna. Es el orgullo de Chiclayo, en Lambayeque.',
+ h:'Los moches ya criaban patos hace muchos siglos y los dibujaban en su cerámica. El arroz llegó con los españoles. Al juntarse los dos ingredientes nació este plato norteño.',
+ d:'En Lambayeque se le agrega loche, un zapallo muy aromático que se cultiva desde tiempos antiguos.',
+ k:[['H','¿Qué cultura hizo enormes dibujos en el desierto, como el colibrí y el mono?',['Nasca','Chavín','Inca'],'Las líneas de Nasca son tan grandes que se ven mejor desde el aire. La matemática María Reiche las estudió y protegió.'],
+ ['H','¿A qué cultura perteneció el Señor de Sipán?',['Moche','Paracas','Inca'],'Fue un gobernante moche. Su tumba, llena de joyas de oro, se descubrió en Lambayeque en 1987.'],
+ ['H','¿Con qué material construyeron los chimúes la ciudad de Chan Chan?',['Con barro, o adobe','Con madera','Con hielo'],'Chan Chan, cerca de Trujillo, es la ciudad de barro más grande de América.'],
+ ['H','¿Por qué es famosa la cultura Paracas?',['Por sus mantos tejidos','Por sus barcos de metal','Por sus libros'],'Tejían mantos finísimos con muchos colores y figuras. Algunos tienen más de 2000 años.'],
+ ['C','¿Qué hierba pinta de verde el arroz con pato?',['El culantro','El orégano','La canela'],'El culantro se licúa y se cocina con el arroz. ¡Por eso es verde y huele tan rico!'],
+ ['D','En Huanchaco los pescadores corren olas desde la antigüedad. ¿Sobre qué?',['Caballitos de totora','Balsas de plástico','Canoas de hierro'],'Los caballitos se hacen con totora, una planta que flota. Muchos los consideran antepasados de la tabla de surf.']]},
+{n:'Olluquito con charqui',t:'El Tahuantinsuyo de los incas',p:['Olluquitos','Charqui','Arroz blanco'],
+ q:'Guiso de olluco, un tubérculo andino amarillo y rosado, cortado en tiritas y cocinado con charqui, que es carne seca y salada.',
+ h:'Los antiguos peruanos secaban la carne de llama con sal, sol y frío para guardarla por meses. En tiempos de los incas se almacenaba en depósitos llamados colcas, para alimentar a viajeros y ejércitos.',
+ d:'La palabra inglesa «jerky», que significa carne seca, viene del quechua ch’arki. ¡Una palabra peruana que viajó por el mundo!',
+ k:[['H','¿Cuál fue la capital del imperio de los incas?',['Cusco','Lima','Cajamarca'],'Para los incas, Cusco era el centro de su mundo. Hoy sus muros de piedra siguen en pie.'],
+ ['H','¿En cuántas partes, o suyos, se dividía el Tahuantinsuyo?',['En cuatro','En dos','En diez'],'Eran Chinchaysuyo, Antisuyo, Contisuyo y Collasuyo. Tahua significa cuatro en quechua.'],
+ ['H','¿Qué hacían los chasquis?',['Llevaban mensajes corriendo','Cultivaban maíz','Tejían mantos'],'Corrían por relevos en los caminos incas: uno le pasaba el mensaje al siguiente, ¡como en una carrera de postas!'],
+ ['H','¿Para qué usaban los incas los quipus, cuerdas con nudos?',['Para contar y guardar datos','Para pescar','Para saltar la soga'],'Con los nudos registraban cuántas personas, animales y alimentos había. Los expertos se llamaban quipucamayocs.'],
+ ['H','¿Qué inca habría mandado construir Machu Picchu?',['Pachacútec','Atahualpa','Huáscar'],'Pachacútec hizo crecer mucho el Tahuantinsuyo. Machu Picchu se construyó en el siglo XV.'],
+ ['D','Kimberly García, de Huancayo, ganó dos oros en el Mundial de Atletismo 2022. ¿En qué prueba?',['Marcha atlética','Salto alto','Lanzamiento de bala'],'En la marcha se avanza muy rápido, pero sin correr. Kimberly ganó en 20 y en 35 kilómetros.']]},
+{n:'Anticuchos',t:'El Virreinato',p:['Palitos de anticucho','Papas doradas','Choclo y ají'],
+ q:'Trozos de corazón de res marinados con ají panca, vinagre y ajo, que se asan en palitos sobre la parrilla.',
+ h:'En el Virreinato, muchas personas africanas fueron traídas al Perú a la fuerza y esclavizadas. Ellas y sus descendientes convirtieron las partes de la res que otros no querían en un plato delicioso. Hoy es parte de la gran herencia afroperuana.',
+ d:'En octubre, durante la procesión del Señor de los Milagros, las calles de Lima se llenan de olor a anticuchos.',
+ k:[['H','¿A qué inca capturaron los españoles en Cajamarca en 1532?',['Atahualpa','Pachacútec','Manco Cápac'],'Atahualpa ofreció llenar un cuarto de oro y dos de plata por su libertad, pero no cumplieron el trato.'],
+ ['H','¿Quién fundó la ciudad española de Lima en 1535?',['Francisco Pizarro','Cristóbal Colón','José de San Martín'],'La fundó el 18 de enero. Por eso cada enero se celebra el aniversario de Lima.'],
+ ['H','¿Quién gobernaba el Perú en nombre del rey de España?',['El virrey','El presidente','El alcalde'],'Por eso esa época se llama Virreinato. Duró casi 300 años.'],
+ ['C','¿Cuál de estos alimentos ya existía en el Perú antes de los españoles?',['La papa','La uva','El trigo'],'La papa nació en los Andes y hoy se come en todo el mundo. La uva y el trigo los trajeron los españoles.'],
+ ['S','¿Qué instrumento de madera crearon los afroperuanos?',['El cajón','La quena','El violín'],'El cajón se toca sentado encima, golpeándolo con las manos. Es Patrimonio Cultural de la Nación.'],
+ ['D','Edwin Vásquez ganó la primera medalla de oro olímpica del Perú en 1948. ¿En qué deporte?',['Tiro','Fútbol','Gimnasia'],'Ganó en Londres con la pistola libre a 50 metros. ¡Qué buena puntería!']]},
+{n:'Causa limeña',t:'La Independencia',p:['Base de papa amarilla','Relleno de pollo y palta','Tapa con huevo y aceituna'],
+ q:'Capas de papa amarilla prensada con limón y ají, rellenas de pollo o atún con palta y mayonesa. Se come fría.',
+ h:'Se dice que su nombre viene del quechua kausay, «vida» o «sustento». También cuenta la tradición que se vendía para reunir dinero «por la causa», es decir, para apoyar la lucha por la Independencia.',
+ d:'El Perú tiene más de 3000 variedades de papa. ¡Hay moradas, rojas, amarillas y hasta con forma de piña!',
+ k:[['H','¿Quién proclamó la Independencia del Perú?',['José de San Martín','Francisco Pizarro','Miguel Grau'],'La proclamó en la Plaza Mayor de Lima ante una multitud.'],
+ ['H','¿En qué fecha celebramos la Independencia del Perú?',['28 de julio','7 de junio','25 de diciembre'],'Fue el 28 de julio de 1821. Por eso en julio celebramos las Fiestas Patrias.'],
+ ['H','¿Quién encabezó con Túpac Amaru II la gran rebelión de 1780?',['Micaela Bastidas','Santa Rosa de Lima','María Reiche'],'Micaela Bastidas era su esposa. Organizaba a las tropas, los alimentos y los mensajes.'],
+ ['H','¿Qué hacía el pescador José Olaya para ayudar a los patriotas?',['Llevaba mensajes nadando','Construía cañones','Dibujaba mapas'],'Nadaba entre Chorrillos y los barcos patriotas con cartas secretas. Nunca delató a sus compañeros.'],
+ ['H','¿Qué batalla de 1824 aseguró la Independencia del Perú?',['La batalla de Ayacucho','La batalla de Arica','El combate de Angamos'],'Fue el 9 de diciembre de 1824. Antonio José de Sucre dirigió al ejército patriota.'],
+ ['D','¿Cuántas veces ha ganado el Perú la Copa América de fútbol?',['Dos veces','Ninguna vez','Diez veces'],'La ganó en 1939 y en 1975. En la segunda jugaban Teófilo Cubillas y Hugo Sotil.']]},
+{n:'Lomo saltado',t:'Héroes y República',p:['Carne saltada','Papas fritas','Cebolla, tomate y arroz'],
+ q:'Tiras de carne salteadas a fuego muy fuerte con cebolla, tomate, ají y sillao, servidas con papas fritas y arroz.',
+ h:'Desde 1849 llegaron miles de trabajadores chinos al Perú. Trajeron el sillao y la técnica de saltear en wok. Al unirse con ingredientes peruanos nació este plato y toda una cocina: el chifa.',
+ d:'Este plato junta en una sola mesa la papa de los Andes, la res que trajeron los españoles y el sillao de la China.',
+ k:[['H','¿Cómo se llamaba el barco de Miguel Grau?',['Huáscar','Titanic','Santa María'],'Con el monitor Huáscar, Grau defendió nuestro mar durante la guerra con Chile, hasta el combate de Angamos en 1879.'],
+ ['H','¿Por qué llaman a Miguel Grau el «Caballero de los Mares»?',['Porque rescató a sus enemigos','Porque montaba a caballo','Porque descubrió una isla'],'Después del combate de Iquique, salvó a los marinos chilenos que estaban en el agua.'],
+ ['H','¿Qué héroe prometió pelear «hasta quemar el último cartucho»?',['Francisco Bolognesi','Ramón Castilla','José Olaya'],'Lo dijo antes de la batalla de Arica, el 7 de junio de 1880. Ese día celebramos el Día de la Bandera.'],
+ ['H','¿Qué presidente abolió la esclavitud en el Perú en 1854?',['Ramón Castilla','Simón Bolívar','Miguel Grau'],'Abolir es terminar con algo. Desde entonces ninguna persona podía ser tratada como propiedad de otra.'],
+ ['C','¿De qué país llegó la técnica de saltear del lomo saltado?',['De China','De Italia','De México'],'Los cocineros chinos saltean en wok, una sartén honda, moviendo rápido la comida sobre mucho fuego.'],
+ ['G','¿Qué lago comparten el Perú y Bolivia?',['El lago Titicaca','El lago Junín','La laguna de Huacachina'],'Está en Puno, a más de 3800 metros de altura. Es el lago navegable más alto entre los grandes lagos del mundo.'],
+ ['D','¿Qué futbolista peruano metió 10 goles en los Mundiales?',['Teófilo Cubillas','Claudio Pizarro','Jefferson Farfán'],'Hizo 5 goles en México 1970 y 5 en Argentina 1978. Le dicen «el Nene».']]},
+{n:'Pollo a la brasa',t:'El Perú en el deporte',p:['Pollo dorado','Papas fritas','Ensalada y cremas'],
+ q:'Pollo marinado con especias que gira sobre las brasas hasta quedar dorado y jugoso. Se sirve con papas fritas, ensalada y cremas.',
+ h:'Nació cerca de 1950 en Chaclacayo, en Lima, cuando el suizo Roger Schuler empezó a asar pollos en su restaurante. Con Franz Ulrich creó un horno que hacía girar muchos pollos a la vez.',
+ d:'Tiene su propio día: el tercer domingo de julio se celebra el Día del Pollo a la Brasa.',
+ k:[['D','¿Qué medalla ganó el vóley femenino del Perú en los Juegos Olímpicos de Seúl 1988?',['Medalla de plata','Medalla de bronce','Ninguna medalla'],'Jugaron una final emocionante contra la Unión Soviética. Ahí brillaron Cecilia Tait, Gaby Pérez del Solar y Natalia Málaga.'],
+ ['D','¿Qué gran evento deportivo se realizó en Lima en 2019?',['Los Juegos Panamericanos','El Mundial de fútbol','Los Juegos de Invierno'],'Vinieron miles de deportistas de toda América. Lima también recibió los Juegos Parapanamericanos.'],
+ ['D','Stefano Peschiera ganó una medalla de bronce en París 2024. ¿En qué deporte?',['Vela','Judo','Básquet'],'En la vela se compite con botes que empuja el viento. Fue la primera medalla olímpica del Perú desde 1992.'],
+ ['D','Angélica Espinoza ganó el oro en los Paralímpicos de Tokio y París. ¿En qué deporte?',['Parataekwondo','Paranatación','Tenis de mesa'],'Ganó en los Juegos de Tokio 2020 y repitió en París 2024. ¡Dos veces campeona paralímpica!'],
+ ['D','¿Qué equipo del Cusco ganó la Copa Sudamericana en 2003?',['Cienciano','Universitario','Alianza Lima'],'Le ganó la final a River Plate de Argentina. Fue el primer club peruano en ganar una copa internacional.'],
+ ['D','Kina Malpartida fue campeona mundial en 2009. ¿En qué deporte?',['Boxeo','Ajedrez','Surf'],'Ganó el título en el Madison Square Garden de Nueva York y animó a muchas chicas a practicar boxeo.'],
+ ['C','¿Cómo se cocina el pollo a la brasa?',['Girando sobre brasas','Hervido en agua','Congelado con limón'],'Al girar, el calor llega a todos lados por igual. Por eso queda dorado por fuera y jugoso por dentro.']]},
+{n:'Picarones',t:'Los símbolos de la patria',p:['Primeros picarones','Más picarones','Miel de chancaca'],
+ q:'Aros fritos y crocantes hechos con masa de zapallo y camote, bañados con miel de chancaca. ¡El postre de la fiesta!',
+ h:'En el Virreinato, los buñuelos que trajeron los españoles se mezclaron con el zapallo y el camote peruanos. Las cocineras afroperuanas los hicieron famosos en las calles de Lima.',
+ d:'Para hacer el hueco, las picaroneras mojan sus dedos y giran la masa en el aire justo antes de freírla.',
+ k:[['S','¿Qué animal aparece en el Escudo Nacional?',['La vicuña','El cóndor','El puma'],'La vicuña representa a los animales del Perú. Vive en las alturas y su lana es una de las más finas del mundo.'],
+ ['S','¿Qué árbol aparece en el Escudo Nacional?',['El árbol de la quina','El pino','La palmera'],'Representa nuestras plantas. De su corteza se saca la quinina, una medicina contra la malaria.'],
+ ['S','¿Qué representa la cornucopia con monedas de oro del Escudo?',['La riqueza mineral','La riqueza del mar','Los deportes'],'La cornucopia es un cuerno lleno de monedas. Recuerda el oro, la plata y los demás minerales del país.'],
+ ['S','¿Quién compuso la música del Himno Nacional?',['José Bernardo Alcedo','Chabuca Granda','Felipe Pinglo'],'José Bernardo Alcedo hizo la música y José de la Torre Ugarte escribió la letra, en 1821.'],
+ ['S','¿Cuál es la flor nacional del Perú?',['La cantuta','El girasol','El tulipán'],'La cantuta crece en los Andes. Los incas la apreciaban mucho y la llamaban flor sagrada.'],
+ ['G','¿Cuántos departamentos tiene el Perú, sin contar la Provincia Constitucional del Callao?',['24','12','50'],'Son 24 departamentos y la Provincia Constitucional del Callao. ¿Cuántos conoces?'],
+ ['C','¿Con qué miel se bañan los picarones?',['Miel de chancaca','Miel de maple','Miel de maíz'],'La chancaca se hace con jugo de caña de azúcar. Se derrite con canela, clavo y cáscara de naranja.']]}
+];
+
+/* ---------- Dibujos ---------- */
+let sd=1;const R=(a,b)=>{sd=(sd*16807)%2147483647;return a+(b-a)*(sd/2147483647)};
+const E=(x,y,a,b,f,r=0,c='')=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${a}" ry="${b}" fill="${f}" transform="rotate(${r.toFixed?.(0)||r} ${x.toFixed(1)} ${y.toFixed(1)})" class="${c}"/>`;
+const B=(x,y,w,h,f,r=0,q=5)=>`<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="${q}" fill="${f}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`;
+const N=(d,s,w,c='')=>`<path class="ln ${c}" d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+const S=(s,dy=6)=>`<g class="sh" opacity=".22" transform="translate(4 ${dy})">${s}</g>${s}`;
+const HI=s=>`<g class="hi" opacity=".45">${s}</g>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const inEl=(cx,cy,a,b)=>{const t=R(0,6.28),r=Math.sqrt(R(0,1));return[cx+a*r*Math.cos(t),cy+b*r*Math.sin(t)]};
+const rice=(cx,cy,a,b,c,g,n=70)=>S(E(cx,cy,a,b,c),9)+HI(E(cx-a*.2,cy-b*.3,a*.55,b*.4,'#fff'))+`<g class="hi">${many(n,()=>{const[x,y]=inEl(cx,cy,a*.92,b*.88);return E(x,y,5,2.1,g,R(0,180))})}</g>`;
+const fries=(cx,cy,w,h,n)=>many(n,()=>{const x=cx+R(-w,w),y=cy+R(-h,h),r=R(-70,70);return S(B(x,y,62,11,'#f6b92c',r,3),4)+HI(B(x,y-2,54,3,'#fff3b0',r,1))});
+const potato=(x,y,a,b,r,c='#e9b84a')=>S(E(x,y,a,b,c,r))+HI(E(x-a*.25,y-b*.3,a*.45,b*.28,'#fff',r));
+const corn=(x,y,w,h,r)=>`<g transform="rotate(${r} ${x} ${y})">${S(B(x,y,w,h,'#f3dc8a',0,h*.42))}<g class="hi">${many(Math.floor(w/13)*3,i=>{const c=Math.floor(i/3),k=i%3;return E(x-w/2+11+c*12.6,y-h*.28+k*h*.28,5.6,h*.13,'#fff2c2')})}</g></g>`;
+const onion=(cx,cy,w,h,n)=>many(n,()=>{const x=cx+R(-w,w),y=cy+R(-h,h),s=R(16,27),f=R(0,1)>.5?1:0;return S(N(`M${(x-s).toFixed(1)} ${y.toFixed(1)}q${s.toFixed(1)} ${f?-s.toFixed(1):s.toFixed(1)} ${(2*s).toFixed(1)} 0`,R(0,1)>.45?'#a8327e':'#e39acb',6),3)});
+const leaf=(x,y,r,s=1,c='#3c9a3f')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P('M0 0C14-22 44-22 60 0C44 22 14 22 0 0Z',c)}${N('M4 0H54','#1f6b2b',2)}</g>`;
+const egg=(x,y,a,b,r=0)=>S(E(x,y,a,b,'#fffdf5',r))+E(x,y+1,a*.52,b*.52,'#f8ab1c',r)+HI(E(x-a*.15,y-b*.2,a*.16,b*.12,'#fff',r));
+const olive=(x,y)=>S(E(x,y,14,11,'#3b2036',-20))+HI(E(x-4,y-4,4,2.5,'#fff',-20));
+const tomato=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${S(P('M-26 0C-20-24 20-24 26 0C14 10-14 10-26 0Z','#dc2f1f'),4)}${P('M-17-3C-12-15 12-15 17-3C8 3-8 3-17-3Z','#ff8260')}</g>`;
+const ring=(x,y,r)=>{const t=`M${x-46} ${y}a46 34 0 1 0 92 0a46 34 0 1 0-92 0`;return `<g transform="rotate(${r} ${x} ${y})">${S(N(t,'#c96a14',30),8)}${N(t,'#e88d25',24)}<g class="hi">${N(`M${x-46} ${y-4}a46 34 0 0 1 62-30`,'#ffc76a',7)}</g></g>`};
+const layer=(y,h,top,side,rx=92,ry=40)=>P(`M${200-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}Z`,side)+E(200,y,rx,ry,top);
+
+const PLATE=(c='#fff',r='#e3dcd2')=>`<ellipse cx="206" cy="216" rx="186" ry="143" fill="#2b0a10" opacity=".35"/><ellipse cx="200" cy="203" rx="187" ry="145" fill="${r}"/><ellipse cx="200" cy="197" rx="187" ry="145" fill="${c}"/><ellipse cx="200" cy="200" rx="150" ry="113" fill="${r}"/><ellipse cx="200" cy="203" rx="149" ry="111" fill="${c}"/>`;
+const dr=f=>{const o=f();return o};
+const ART=[
+()=>[many(17,i=>{const[x,y]=inEl(200,196,70,62);const r=R(-40,40);return S(B(x,y,44,32,'#fbf3ea',r,9))+HI(B(x-3,y-7,28,6,'#ffffff',r,3))+`<g class="hi" opacity=".5">${B(x,y+6,26,3,'#e8b9a8',r,1)}</g>`}),
+ onion(200,180,58,44,12)+many(5,()=>{const[x,y]=inEl(200,185,62,40);return S(N(`M${x} ${y}q9-7 17 1`,'#e0301e',6),2)})+many(7,()=>{const[x,y]=inEl(200,185,66,44);return E(x,y,6,3.4,'#3c9a3f',R(0,180))}),
+ [[92,170],[84,205],[102,236]].map(([x,y])=>S(E(x,y,32,23,'#f07a1a',-8))+HI(E(x-6,y-5,17,8,'#ffc27a',-8))).join('')+corn(300,205,86,50,68)],
+()=>[potato(112,160,38,28,-20)+potato(96,212,36,27,15,'#d9a03c')+potato(150,135,34,25,10,'#8d4a86')+S(E(150,262,50,22,'#ee7d1f',-8))+HI(E(140,256,26,7,'#fff',-8)),
+ S(P('M165 205C150 165 190 140 225 152C262 162 262 205 236 222C210 240 176 236 165 205Z','#a4521f'))+HI(P('M180 190C178 168 205 158 222 164C205 168 190 176 180 190Z','#f3a24f'))+many(3,i=>N(`M${186+i*18} ${176+i*4}l16 30`,'#6e2f10',5,'hi'))+S(P('M222 232C240 205 280 214 282 240C282 262 246 268 222 232Z','#bd6a2a'))+S(N('M224 234l-30 16','#f4e6cf',11))+S(E(190,253,8,8,'#f4e6cf')),
+ [[276,150,30],[300,196,62]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})">${S(B(x,y,92,40,'#dfc377',0,14))}${N(`M${x-34} ${y-9}h68M${x-34} ${y+6}h68`,'#b9943f',3)}${B(x,y,9,42,'#8fa044',0,2)}</g>`).join('')+many(7,i=>S(E(185+i*15,118+(i%3)*11,12,8,'#63a83a',R(-50,50)),3))],
+()=>[S(P('M200 62C300 72 372 150 358 214C340 300 262 330 196 326C110 326 44 276 42 200C42 128 110 66 200 62Z','#2f8a3c'))+P('M200 62C300 72 372 150 358 214C340 300 262 330 196 326Z','#267532')+N('M200 68V320','#8fce6a',6)+many(6,i=>N(`M200 ${110+i*34}Q260 ${92+i*34} ${318-Math.abs(i-2)*10} ${112+i*30}M200 ${110+i*34}Q140 ${92+i*34} ${84+Math.abs(i-2)*10} ${112+i*30}`,'#4fae50',3)),
+ rice(200,200,98,72,'#f3b62a','#ffdf7a',90),
+ egg(172,178,32,25,-15)+S(P('M206 210C214 182 252 184 258 206C262 228 222 240 206 210Z','#c4763a'))+HI(P('M216 204C224 192 242 192 248 202C236 200 226 202 216 204Z','#ffd9a0'))+S(N('M208 214l-26 18','#f7ecd8',10))+olive(230,164)+olive(160,222)],
+()=>[rice(178,195,112,82,'#5f9a34','#a4cf62',110)+many(9,()=>{const[x,y]=inEl(178,195,95,66);return S(E(x,y,6,6,'#3f7d22'),2)}),
+ S(P('M128 196C120 146 176 118 222 140C262 160 250 206 214 220C178 236 136 232 128 196Z','#9c4a1a'),9)+HI(P('M146 180C148 156 180 142 206 150C182 156 162 164 146 180Z','#ffbf70'))+S(N('M226 200L276 236','#f4e6cf',14))+S(E(280,232,10,9,'#f4e6cf')+E(274,243,10,9,'#f4e6cf')),
+ onion(286,164,30,28,10)+many(4,()=>{const[x,y]=inEl(286,164,34,28);return S(N(`M${x} ${y}q9-7 17 1`,'#e0301e',6),2)})+S(E(262,118,26,18,'#8fc63f',-14))+E(262,118,19,12,'#d9ec8f',-14)+N('M246 122L278 114M258 107L266 129','#f4fad0',2.5,'hi')],
+()=>[many(42,i=>{const[x,y]=inEl(168,198,92,66);return S(B(x,y,42,10,i%4?'#f4b91f':'#ec6a8e',R(-80,80),5),3)}),
+ many(13,i=>{const[x,y]=inEl(168,194,76,52);const r=R(-70,70);return S(B(x,y,46,13,'#7a3317',r,4),4)+HI(B(x,y-3,34,3,'#e0935a',r,1))})+many(8,()=>{const[x,y]=inEl(168,194,80,56);return E(x,y,6,3.4,'#3c9a3f',R(0,180))}),
+ rice(290,188,50,62,'#fffdf6','#ece4d2',46)],
+()=>[[0,1,2].map(i=>{const y=150+i*42;return`<g transform="rotate(-14 200 ${y})">${S(B(200,y,300,6,'#dcb877',0,3))}${[0,1,2,3].map(k=>S(B(148+k*40,y,36,34,k%2?'#7d2c15':'#8f3719',R(-8,8),9),5)+HI(B(145+k*40,y-9,22,4,'#ffae70',0,2))).join('')}</g>`}).join(''),
+ [[92,232],[124,262],[165,280]].map(([x,y],i)=>potato(x,y,29,20,i*12-20,'#efb93e')+N(`M${x-10} ${y-4}l14 12M${x+2} ${y-8}l12 11`,'#b9731c',3,'hi')).join(''),
+ corn(292,250,82,46,-38)+S(E(290,128,34,24,'#f2ede4'))+E(290,125,25,16,'#e5a014')+HI(E(283,121,9,4,'#fff'))],
+()=>[S(layer(228,34,'#ffd75a','#eab02a'),8)+HI(E(180,222,46,14,'#fff')),
+ S(layer(196,30,'#fbf3df','#f3e6c4',89,38),3)+many(7,i=>S(E(122+i*26,i%2?232:238-Math.abs(3-i)*3,15,9,i%2?'#8cbf45':'#f0d5ae',R(-15,15)),2)),
+ layer(164,34,'#ffdd6b','#efb630')+HI(E(176,155,42,13,'#fff'))+egg(184,152,25,17,-8)+olive(228,160)+olive(214,140)+leaf(236,144,-22,.55)+S(N('M144 166q14-12 30 0','#e0301e',6),2)],
+()=>[many(17,i=>{const[x,y]=inEl(165,212,78,48);const r=R(-60,60);return S(B(x,y,52,19,i%2?'#6d2f17':'#82401f',r,6),5)+HI(B(x,y-5,36,4,'#d98a55',r,2))}),
+ fries(120,158,52,26,15),
+ rice(286,184,54,58,'#fffdf6','#ece4d2',50)+onion(185,210,58,36,8)+tomato(138,236,-20)+tomato(196,182,15)+tomato(222,246,30)+many(7,()=>{const[x,y]=inEl(175,215,72,42);return E(x,y,7,3.6,'#3c9a3f',R(0,180))})],
+()=>[S(P('M96 206C84 146 136 108 192 116C250 110 282 156 268 206C256 254 212 268 180 262C138 266 104 248 96 206Z','#b75a17'),9)+P('M192 118C236 112 268 146 262 186C254 222 214 236 180 230C140 230 104 220 98 190C92 146 136 112 192 118Z','#cb6b1d')+N('M182 126C190 156 190 190 182 226','#a54d12',4,'hi')+HI(P('M118 184C118 152 146 134 170 138C146 146 130 160 118 184Z','#ffe0a0'))+S(P('M108 224C92 236 92 262 122 264C150 264 156 236 140 224Z','#a54d12'),4)+S(P('M222 224C208 240 220 264 244 264C270 260 268 234 254 222Z','#9a450f'),4)+S(N('M112 258L90 278M250 258L268 280','#f4e6cf',11))+HI(N('M200 150q24 6 34 30','#ffd08a',7)),
+ fries(282,212,34,40,16),
+ [[258,120,20],[284,128,-10],[300,146,50],[240,112,-40]].map(([x,y,r])=>S(leaf(x-20,y,r,.9,'#62b045'),4)).join('')+[[272,116],[304,128]].map(([x,y])=>S(E(x,y,15,12,'#e23a24'),3)+E(x,y,10,7,'#ff8a68')).join('')+[['#f6e27a',116,110],['#6fae3a',160,94]].map(([c,x,y])=>S(E(x,y,25,18,'#f2ede4'))+E(x,y-2,18,11,c)+HI(E(x-5,y-5,6,3,'#fff'))).join('')],
+()=>[ring(136,218,-8)+ring(262,222,10),ring(198,158,0)+ring(204,246,-5),
+ [[136,218,-8],[262,222,10],[198,158,0],[204,246,-5]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})">${N(`M${x-48} ${y+2}q10-34 46-35q40 0 48 30q-2 18-12 26`,'#6e2a08',11)}${N(`M${x-40} ${y+10}v17M${x+44} ${y+2}v22`,'#6e2a08',9)}<g class="hi" opacity=".6">${N(`M${x-30} ${y-25}q16-9 34-8`,'#f4b070',3.5)}</g></g>`).join('')+S(E(318,140,11,11,'#3d1c0c'),3)+S(B(88,140,52,9,'#8a4a1c',-30,4),3)]
+];
+const PL=[['#fff','#d8ecee'],['#c9703a','#9c4c22'],['#d9b27a','#a97b41'],['#fff','#cfe0c8'],['#c9703a','#9c4c22'],['#33363d','#1f2126'],['#fff','#cfdcec'],['#fff','#e2dcd2'],['#fff','#f0d5c4'],['#1fa3a0','#137a78']];
+const cache=ART.map((f,i)=>{sd=i*977+31;return f()});
+const dish=(i,n,pop)=>PLATE(...PL[i])+cache[i].map((s,k)=>k<n?`<g class="${pop===k?'pop':''}">${s}</g>`:'').join('')+cache[i].map((s,k)=>k>=n?`<g class="ghost">${s}</g>`:'').join('');
+
+/* ---------- Bandera: 27 franjas + 3 partes del escudo ---------- */
+const SH=[
+ P('M126 70H156V104H126Z','#8fd3f0')+P('M133 99v-10l-1-5 4-2h9l2-9-1-3 3 1 3 3-3 2-1 10-2 5v8h-2v-8h-7v8Z','#a5551d'),
+ P('M156 70H186V104H156Z','#fff')+P('M169 100h4v-12h-4Z','#8a4a1c')+E(171,83,10,8,'#2e8b3d')+E(165,87,5,4,'#2e8b3d')+E(177,87,5,4,'#2e8b3d'),
+ P('M126 104H186V118C186 132 168 138 156 143C144 138 126 132 126 118Z','#d91023')+P('M138 112C150 106 166 110 170 120C164 126 152 122 150 117C146 114 142 116 138 112Z','#f5b920')+[[168,126],[162,130],[170,132],[156,132]].map(([x,y])=>E(x,y,3,2.4,'#ffd84d')).join('')
+];
+const wreath=N('M150 152C120 148 110 118 116 84M162 152C192 148 202 118 196 84','#2e8b3d',4)+many(7,i=>{const y=88+i*9,o=[0,-1,-1,0,2,6,13][i];return E(112+o,y,7,3.2,'#3ca04b',-55)+E(200-o,y,7,3.2,'#3ca04b',55)})+N('M142 64q14-8 28 0','#2e8b3d',6);
+const flag=(n,anim)=>{let s='<rect x="0" y="0" width="7" height="208" rx="3" fill="#ffd34d"/><circle cx="3.5" cy="5" r="5" fill="#ffd34d"/><rect x="6" y="4" width="300" height="200" fill="#c9bfae"/>';
+ for(let i=0;i<27;i++){const b=Math.floor(i/9),r=i%9,x=6+b*100,y=4+r*200/9;s+=i<n?`<rect class="${i===anim?'paint':''}" x="${x}" y="${y.toFixed(2)}" width="100.4" height="22.7" fill="${b===1?'#fff':'#d91023'}"/>`:`<path d="M${x+4} ${(y+18).toFixed(1)}l18-13M${x+38} ${(y+18).toFixed(1)}l18-13M${x+72} ${(y+18).toFixed(1)}l18-13" stroke="#a89c88" stroke-width="2"/>`}
+ s+='<path d="M106 4v200M206 4v200M6 4h300v200H6Z" fill="none" stroke="#3a0f3c" stroke-opacity=".35" stroke-width="1.5"/>';
+ const k=n-27;if(k<3)s+=`<path d="M126 70H186V118C186 132 168 138 156 143C144 138 126 132 126 118ZM156 70V104M126 104H186" fill="#3a0f3c10" stroke="#3a0f3c88" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+ SH.forEach((p,j)=>{if(j<k)s+=`<g class="${27+j===anim?'paint':''}">${p}</g>`});
+ if(k>=3)s+=wreath+N('M126 70H186V118C186 132 168 138 156 143C144 138 126 132 126 118ZM156 70V104M126 104H186','#b98712',1.8);
+ return s};
+
+/* ---------- Estado ---------- */
+const KEY='plato-a-plato-v1';
+let st,snd=true,ans=null,ord=[],anim=-1;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({lv:0,got:0,q:queue(0),miss:[],first:0});
+function queue(l){const seen={},a=[],b=[];for(const i of shuf(L[l].k.map((_,i)=>i))){const c=L[l].k[i][0];(seen[c]?b:a).push(i);seen[c]=1}return a.concat(b)}
+const valid=s=>s&&Number.isInteger(s.lv)&&s.lv>=0&&s.lv<=10&&s.got>=0&&s.got<=3&&Array.isArray(s.miss)&&Array.isArray(s.q)&&(s.lv===10||(s.q.length&&s.q.every(i=>L[s.lv].k[i])));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}};
+
+let ac;const tone=(fs,d=.13,t='triangle')=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*d;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d*1.7);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d*1.8)})}catch(e){}};
+const talk=window.speechSynthesis;
+const say=t=>{try{talk.cancel();const u=new SpeechSynthesisUtterance(t),v=talk.getVoices().filter(v=>/^es/i.test(v.lang));u.lang='es-PE';const w=v.find(x=>/PE|MX|US|419/.test(x.lang))||v[0];if(w)u.voice=w;u.rate=.92;talk.speak(u)}catch(e){}};
+const hush=()=>{try{talk.cancel()}catch(e){}};
+const party=n=>{const c=['#d91023','#fff','#ffc52b','#1aa3a3','#b80f4a'];$('conf').innerHTML=many(n,i=>`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`);setTimeout(()=>$('conf').innerHTML='',5000)};
+
+/* ---------- Pantallas ---------- */
+const sayBtn=talk?'<button class="say" id="say">Escuchar</button>':'';
+const info=i=>{const d=L[i];return`<div class="info"><p class="lead">${d.q}</p><h3>Su historia</h3><p>${d.h}</p><div class="dato"><h3>¿Sabías que…?</h3><p>${d.d}</p></div></div>`};
+const infoTxt=i=>{const d=L[i];return`${d.n}. ${d.q} Su historia. ${d.h} ¿Sabías que? ${d.d}`};
+const painted=()=>Math.min(30,st.lv*3+st.got);
+
+function table(){
+ const f=st.lv===10,i=Math.min(st.lv,9);
+ document.body.classList.toggle('fin',f);
+ $('flag').innerHTML=flag(painted(),anim);
+ $('flag').setAttribute('aria-label',`Bandera del Perú: ${painted()} de 30 partes pintadas`);
+ if(!f){$('plate').innerHTML=dish(i,st.got,anim>=0?st.got-1:-1);$('plate').setAttribute('aria-label',`${L[i].n}: ${st.got} de 3 partes servidas`);
+ $('parts').innerHTML=L[i].p.map((p,k)=>`<li class="${k<st.got?'y':''}">${p}</li>`).join('')}
+ $('album').innerHTML=L.map((d,k)=>{const dn=k<st.lv||(k===st.lv&&st.got===3);return`<button data-k="${k}" class="${dn?'done':k===st.lv?'now':''}" ${dn?'':'disabled'}><svg viewBox="0 25 400 340" aria-hidden="true">${dish(k,dn?3:0)}</svg>${k+1}. ${d.n}${dn?'':k===st.lv?'<br>Estás aquí':'<br>Por descubrir'}</button>`}).join('');
+ anim=-1;
+}
+function ask(){
+ const l=L[st.lv],[c,q,o,x]=l.k[st.q[0]];ans=null;ord=shuf([0,1,2]);
+ $('panel').innerHTML=`<p class="lv">Plato ${st.lv+1} de 10: ${l.n}. ${l.t}</p><div class="top"><span class="tag" style="background:${CAT[c][1]}">${CAT[c][0]}</span>${sayBtn}</div><h2 id="q" tabindex="-1">${q}</h2><div class="ops">${ord.map(i=>`<button data-o="${i}">${o[i]}</button>`).join('')}</div><div id="fb"></div>`;
+ if(sayBtn)$('say').onclick=()=>say(ans===null?`${q} ${ord.map((i,k)=>`${['Primera','Segunda','Tercera'][k]}: ${o[i]}.`).join(' ')}`:`${o[0]}. ${x}`);
+ document.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+}
+function pick(i){
+ if(ans!==null)return;ans=i;hush();
+ const l=L[st.lv],id=st.q[0],[c,q,o,x]=l.k[id],ok=i===0,tag=st.lv+'-'+id;
+ document.querySelectorAll('.ops button').forEach(b=>{const k=+b.dataset.o;b.disabled=true;b.classList.add(k===0?'good':k===i?'bad':'dim')});
+ let title,msg=x;
+ if(ok){if(!st.miss.includes(tag))st.first++;anim=painted();st.q.push(st.q.shift());st.got++;title=['¡Muy bien!','¡Excelente!','¡Eso es!'][st.got-1];msg+=` <strong>Serviste: ${l.p[st.got-1].toLowerCase()}.</strong>`;tone(st.got===3?[523,659,784,1047]:[523,784])}
+ else{if(!st.miss.includes(tag))st.miss.push(tag);st.q.push(st.q.shift());title='Casi. La respuesta es: '+o[0];msg+=' No pierdes nada: sigue con otra pregunta.';tone([262,220],.16,'sine')}
+ save();table();
+ $('fb').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${title}</b>${msg}</div><button class="go" id="next">${ok&&st.got===3?'Ver mi plato listo':'Siguiente pregunta'}</button>`;
+ $('next').onclick=()=>{hush();view(true)};
+ $('next').focus({preventScroll:true});const nx=$('next'),show=()=>nx.isConnected&&nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+ if(ok){scrollTo({top:0,behavior:'smooth'});setTimeout(show,1500)}else show();
+}
+function plate(){
+ const i=st.lv,last=i===9;
+ $('panel').innerHTML=`<div class="top"><span class="tag" style="background:#12703f">¡Plato completo!</span>${sayBtn}</div><h2 id="q" tabindex="-1">${L[i].n}</h2>${info(i)}<button class="go" id="next">${last?'Ver mi bandera completa':'Siguiente plato: '+L[i+1].n}</button>`;
+ if(sayBtn)$('say').onclick=()=>say(infoTxt(i));
+ $('next').onclick=()=>{hush();st.lv++;st.got=0;st.q=last?[]:queue(st.lv);save();view(true);if(last){party(90);tone([523,523,659,784,659,784,1047],.18)}};
+}
+function final(){
+ const rep=st.miss.map(t=>t.split('-').map(Number)).filter(([a,b])=>L[a]?.k[b]).map(([a,b])=>`<li>${L[a].k[b][1]} <strong>${L[a].k[b][2][0]}</strong></li>`).join('');
+ $('panel').innerHTML=`<h2 id="q" tabindex="-1">¡Pintaste toda la bandera!</h2><div class="info"><p class="lead">Completaste los 10 platos y viajaste por la historia del Perú. Acertaste 30 preguntas${st.miss.length?` y te ${st.miss.length===1?'queda 1':'quedan '+st.miss.length} para repasar`:' ¡sin fallar ninguna!'}.</p><p style="margin-top:10px">La bandera con el escudo al centro se llama Pabellón Nacional. ¡Felicitaciones, campeón o campeona del Perú!</p>${rep?`<h3>Para repasar en familia</h3><ul class="rep">${rep}</ul>`:''}</div><button class="go" id="next">Jugar otra vez</button><p style="margin-top:12px;font-size:15px;font-weight:500">La próxima partida puede traer preguntas distintas.</p>`;
+ $('next').onclick=restart;
+}
+function view(mv){table();st.lv===10?final():st.got===3?(plate(),mv&&party(40)):ask();if(mv){$('q').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}}
+function restart(){st=fresh();save();view(true)}
+
+const dlg=$('dlg');
+$('album').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=+b.dataset.k;
+ dlg.innerHTML=`<h2>${L[k].n}</h2><svg viewBox="0 25 400 340" style="width:100%;max-height:34vh">${dish(k,3)}</svg>${info(k)}<button class="go" id="cl">Cerrar</button>`;dlg.showModal();dlg.scrollTop=0;$('cl').onclick=()=>dlg.close()};
+$('rst').onclick=()=>{dlg.innerHTML='<h2>¿Empezar de nuevo?</h2><p style="margin-top:10px">Se borrarán los platos servidos y la pintura de la bandera.</p><button class="go" id="si">Sí, empezar de nuevo</button><button class="go alt" id="cl">No, seguir jugando</button>';dlg.showModal();$('si').onclick=()=>{dlg.close();restart()};$('cl').onclick=()=>dlg.close()};
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent='Sonido: '+(snd?'sí':'no');$('snd').setAttribute('aria-pressed',snd);if(!snd)hush()};
+
+const start=d=>{st=valid(d?.st)?d.st:load()||fresh();view()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
