@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plato a plato por el Perú</title>
-<meta name="claude:search" content="Juego educativo de preguntas con alternativas sobre el Perú para niños de primaria: historia, geografía, comida, deporte y símbolos patrios. Cada acierto sirve una parte de un plato típico dibujado y pinta un trozo de la bandera; son 10 platos con su explicación e historia. Fondo amarillo ají y morado maíz. Trivia, quiz infantil, juego de preguntas.">
+<meta name="claude:search" content="Juego educativo de preguntas con alternativas sobre el Perú para niños de primaria: historia, geografía, comida, deporte, literatura, música y símbolos patrios. Cada acierto sirve una parte de un plato típico dibujado y pinta un trozo de la bandera; son 10 platos con su explicación e historia. Fondo amarillo ají y morado maíz. Trivia, quiz infantil, juego de preguntas.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -67,7 +67,8 @@ main{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px;
 #album .now{box-shadow:inset 0 0 0 3px #ffc52b}
 #album svg{display:block;width:100%;margin-bottom:4px}
 .ghost *{fill:#3a0f3c12!important;stroke:#3a0f3c66!important;stroke-width:1.6!important;stroke-dasharray:5 4}
-.ghost .ln{fill:none!important}.ghost .sh,.ghost .hi{display:none}
+.ghost.lt *{fill:#ffffff1c!important;stroke:#ffffffa8!important}
+.ghost .ln,.ghost.lt .ln{fill:none!important}.ghost .sh,.ghost .hi{display:none}
 .sh *{fill:#2b0a10!important}.sh .ln{fill:none!important;stroke:#2b0a10!important}
 .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-origin:200px 190px}
 .paint{animation:paint .9s ease-out both;transform-box:fill-box;transform-origin:left}
@@ -110,7 +111,7 @@ body.fin .mesa{display:block}
 <script>
 {
 const $=i=>document.getElementById(i);
-const CAT={H:['Historia','#a3262f'],G:['Geografía','#0b6b70'],C:['Comida','#a84a00'],D:['Deporte','#2458a8'],S:['Cultura','#7a2a86']};
+const CAT={H:['Historia','#a3262f'],G:['Geografía','#0b6b70'],C:['Comida','#a84a00'],D:['Deporte','#2458a8'],S:['Cultura','#7a2a86'],L:['Literatura','#1f6b3a'],M:['Música','#9a1f63']};
 
 /* ---------- Preguntas: [curso, pregunta, [correcta, otra, otra], explicación] ---------- */
 const L=[
@@ -123,7 +124,9 @@ const L=[
  ['G','¿Qué corriente de agua fría ayuda a que nuestro mar tenga tantos peces?',['La corriente de Humboldt','La corriente del Golfo','La corriente del Amazonas'],'La corriente de Humboldt, o corriente peruana, trae aguas frías llenas de alimento para los peces.'],
  ['C','¿Qué ingrediente pone blanco y firme al pescado del ceviche?',['El limón','El azúcar','La leche'],'El ácido del limón cambia el pescado y parece que lo cocinara, ¡pero sin usar fuego!'],
  ['G','¿Cuál es la capital del Perú?',['Lima','Arequipa','Trujillo'],'Lima es la capital y la ciudad con más habitantes del país. Está en la Costa.'],
- ['D','Sofía Mulánovich fue campeona mundial en 2004. ¿Qué deporte practica?',['Surf, o tabla','Tenis','Ciclismo'],'Sofía corrió las mejores olas del mundo y fue la primera peruana campeona mundial de surf.']]},
+ ['D','Sofía Mulánovich fue campeona mundial en 2004. ¿Qué deporte practica?',['Surf, o tabla','Tenis','Ciclismo'],'Sofía corrió las mejores olas del mundo y fue la primera peruana campeona mundial de surf.'],
+ ['L','¿Qué escritor peruano ganó el Premio Nobel de Literatura en 2010?',['Mario Vargas Llosa','Ricardo Palma','César Vallejo'],'Es el premio de literatura más famoso del mundo. Vargas Llosa nació en Arequipa y escribió «La ciudad y los perros».'],
+ ['M','¿Quién compuso el vals «La flor de la canela»?',['Chabuca Granda','Yma Súmac','Susana Baca'],'Chabuca Granda le cantó a la Lima antigua, a su puente y a su alameda. Es uno de los valses peruanos más conocidos.']]},
 {n:'Pachamanca',t:'La Sierra y los primeros peruanos',p:['Papas y camotes','Carnes','Humitas y habas'],
  q:'Carnes, papas, camotes, habas y humitas que se cocinan juntas bajo la tierra, sobre piedras muy calientes, con hierbas como el huacatay.',
  h:'Su nombre viene del quechua: pacha es tierra y manka es olla, o sea «olla de tierra». Cocinar con piedras calientes es una costumbre andina muy antigua, anterior a los incas, y también una forma de agradecer a la Pachamama, la Madre Tierra.',
@@ -133,7 +136,9 @@ const L=[
  ['H','¿Qué cultura construyó un templo de piedra con pasadizos y cabezas clavas en Áncash?',['Chavín','Nasca','Chimú'],'En el templo de Chavín de Huántar está el Lanzón, una gran escultura de piedra dentro de un pasadizo.'],
  ['G','¿Qué gran cadena de montañas cruza la Sierra del Perú?',['La cordillera de los Andes','Los Alpes','El Himalaya'],'Los Andes recorren Sudamérica. En el Perú está el Huascarán, nuestro nevado más alto, con más de 6700 metros.'],
  ['C','¿Dónde se cocina la pachamanca?',['Bajo la tierra, con piedras calientes','En una sartén con aceite','En una olla con leche'],'Se hace un hoyo, se ponen piedras muy calientes y los alimentos, y se tapa todo con hojas y tierra.'],
- ['D','Gladys Tejeda ganó el oro en los Juegos Panamericanos de Lima 2019. ¿En qué prueba?',['Maratón','Natación','Boxeo'],'La maratón es una carrera de 42 kilómetros. Gladys es de Junín y se entrenó en la altura de los Andes.']]},
+ ['D','Gladys Tejeda ganó el oro en los Juegos Panamericanos de Lima 2019. ¿En qué prueba?',['Maratón','Natación','Boxeo'],'La maratón es una carrera de 42 kilómetros. Gladys es de Junín y se entrenó en la altura de los Andes.'],
+ ['L','¿Qué escritor hablaba quechua y contó la vida de los Andes en «Los ríos profundos»?',['José María Arguedas','Mario Vargas Llosa','Abraham Valdelomar'],'Arguedas nació en Andahuaylas, Apurímac. Aprendió quechua de niño y mostró la riqueza de la cultura andina.'],
+ ['M','¿Por qué se hizo famosa en el mundo la peruana Yma Súmac?',['Por su voz extraordinaria','Por tocar el piano','Por sus pinturas'],'Podía cantar notas muy graves y muy agudas, como si imitara a las aves. Tiene una estrella en el Paseo de la Fama de Hollywood.']]},
 {n:'Juane',t:'La Selva amazónica',p:['Hoja de bijao','Arroz con palillo','Huevo, pollo y aceituna'],
  q:'Arroz amarillo con pollo, huevo y aceituna, envuelto en hojas de bijao y hervido. ¡Es como abrir un regalo!',
  h:'Su nombre recuerda a San Juan Bautista. En la Amazonía se come sobre todo el 24 de junio, en la fiesta de San Juan, cuando las familias van a bañarse al río.',
@@ -143,7 +148,9 @@ const L=[
  ['G','¿Para qué se creó el Parque Nacional del Manu?',['Para proteger animales y plantas','Para construir edificios','Para hacer carreras de autos'],'En el Manu viven jaguares, nutrias gigantes y cientos de tipos de aves. Es un área natural protegida.'],
  ['S','¿Cuál de estos pueblos originarios vive en la Amazonía?',['Los asháninkas','Los uros','Los aimaras'],'Los asháninkas son el pueblo amazónico más numeroso del Perú. Los uros y los aimaras viven cerca del lago Titicaca.'],
  ['C','¿Con qué se envuelve el juane?',['Con hojas de bijao','Con papel de regalo','Con una tortilla'],'El bijao es una planta de la Selva con hojas grandes y resistentes.'],
- ['D','Después de 36 años, ¿a qué Mundial de fútbol volvió la selección peruana?',['Rusia 2018','Brasil 2014','Francia 1998'],'Perú no iba a un Mundial desde España 1982. En Rusia 2018 le ganó 2 a 0 a Australia.']]},
+ ['D','Después de 36 años, ¿a qué Mundial de fútbol volvió la selección peruana?',['Rusia 2018','Brasil 2014','Francia 1998'],'Perú no iba a un Mundial desde España 1982. En Rusia 2018 le ganó 2 a 0 a Australia.'],
+ ['L','¿Quién escribió «La serpiente de oro», sobre los balseros del río Marañón?',['Ciro Alegría','José María Arguedas','Ricardo Palma'],'La serpiente de oro es el río, que brilla y da vueltas. Ciro Alegría también escribió «El mundo es ancho y ajeno».'],
+ ['M','¿Qué música hizo famoso a Juaneco y su Combo, de Pucallpa?',['La cumbia amazónica','La ópera','El vals criollo'],'Mezclaron guitarras eléctricas con ritmos y leyendas de la Selva.']]},
 {n:'Arroz con pato',t:'Las grandes culturas antiguas',p:['Arroz verde','Pierna de pato','Sarsa criolla'],
  q:'Arroz cocinado con culantro, que lo pinta de verde, servido con una presa de pato muy tierna. Es el orgullo de Chiclayo, en Lambayeque.',
  h:'Los moches ya criaban patos hace muchos siglos y los dibujaban en su cerámica. El arroz llegó con los españoles. Al juntarse los dos ingredientes nació este plato norteño.',
@@ -153,7 +160,9 @@ const L=[
  ['H','¿Con qué material construyeron los chimúes la ciudad de Chan Chan?',['Con barro, o adobe','Con madera','Con hielo'],'Chan Chan, cerca de Trujillo, es la ciudad de barro más grande de América.'],
  ['H','¿Por qué es famosa la cultura Paracas?',['Por sus mantos tejidos','Por sus barcos de metal','Por sus libros'],'Tejían mantos finísimos con muchos colores y figuras. Algunos tienen más de 2000 años.'],
  ['C','¿Qué hierba pinta de verde el arroz con pato?',['El culantro','El orégano','La canela'],'El culantro se licúa y se cocina con el arroz. ¡Por eso es verde y huele tan rico!'],
- ['D','En Huanchaco los pescadores corren olas desde la antigüedad. ¿Sobre qué?',['Caballitos de totora','Balsas de plástico','Canoas de hierro'],'Los caballitos se hacen con totora, una planta que flota. Muchos los consideran antepasados de la tabla de surf.']]},
+ ['D','En Huanchaco los pescadores corren olas desde la antigüedad. ¿Sobre qué?',['Caballitos de totora','Balsas de plástico','Canoas de hierro'],'Los caballitos se hacen con totora, una planta que flota. Muchos los consideran antepasados de la tabla de surf.'],
+ ['L','En el cuento de Abraham Valdelomar, ¿qué animal es el Caballero Carmelo?',['Un gallo','Un caballo','Un cóndor'],'Es un viejo gallo de pelea, muy querido por una familia de Pisco. Es uno de los cuentos más famosos del Perú.'],
+ ['M','¿Qué baile con pañuelos tiene un gran concurso nacional en Trujillo?',['La marinera','El huaylarsh','El festejo'],'En la marinera norteña la pareja se coquetea con pañuelos. El concurso se realiza cada verano.']]},
 {n:'Olluquito con charqui',t:'El Tahuantinsuyo de los incas',p:['Olluquitos','Charqui','Arroz blanco'],
  q:'Guiso de olluco, un tubérculo andino amarillo y rosado, cortado en tiritas y cocinado con charqui, que es carne seca y salada.',
  h:'Los antiguos peruanos secaban la carne de llama con sal, sol y frío para guardarla por meses. En tiempos de los incas se almacenaba en depósitos llamados colcas, para alimentar a viajeros y ejércitos.',
@@ -163,7 +172,9 @@ const L=[
  ['H','¿Qué hacían los chasquis?',['Llevaban mensajes corriendo','Cultivaban maíz','Tejían mantos'],'Corrían por relevos en los caminos incas: uno le pasaba el mensaje al siguiente, ¡como en una carrera de postas!'],
  ['H','¿Para qué usaban los incas los quipus, cuerdas con nudos?',['Para contar y guardar datos','Para pescar','Para saltar la soga'],'Con los nudos registraban cuántas personas, animales y alimentos había. Los expertos se llamaban quipucamayocs.'],
  ['H','¿Qué inca habría mandado construir Machu Picchu?',['Pachacútec','Atahualpa','Huáscar'],'Pachacútec hizo crecer mucho el Tahuantinsuyo. Machu Picchu se construyó en el siglo XV.'],
- ['D','Kimberly García, de Huancayo, ganó dos oros en el Mundial de Atletismo 2022. ¿En qué prueba?',['Marcha atlética','Salto alto','Lanzamiento de bala'],'En la marcha se avanza muy rápido, pero sin correr. Kimberly ganó en 20 y en 35 kilómetros.']]},
+ ['D','Kimberly García, de Huancayo, ganó dos oros en el Mundial de Atletismo 2022. ¿En qué prueba?',['Marcha atlética','Salto alto','Lanzamiento de bala'],'En la marcha se avanza muy rápido, pero sin correr. Kimberly ganó en 20 y en 35 kilómetros.'],
+ ['L','¿Quién escribió los «Comentarios reales de los incas»?',['Inca Garcilaso de la Vega','Ciro Alegría','Ricardo Palma'],'Nació en Cusco. Su mamá era una princesa inca y su papá, un capitán español. Escribió lo que le contaba su familia.'],
+ ['M','¿Quién compuso «El cóndor pasa»?',['Daniel Alomía Robles','Felipe Pinglo','Juan Diego Flórez'],'Este músico de Huánuco recogió melodías andinas. «El cóndor pasa» se estrenó en 1913 y se conoce en todo el mundo.']]},
 {n:'Anticuchos',t:'El Virreinato',p:['Palitos de anticucho','Papas doradas','Choclo y ají'],
  q:'Trozos de corazón de res marinados con ají panca, vinagre y ajo, que se asan en palitos sobre la parrilla.',
  h:'En el Virreinato, muchas personas africanas fueron traídas al Perú a la fuerza y esclavizadas. Ellas y sus descendientes convirtieron las partes de la res que otros no querían en un plato delicioso. Hoy es parte de la gran herencia afroperuana.',
@@ -173,7 +184,9 @@ const L=[
  ['H','¿Quién gobernaba el Perú en nombre del rey de España?',['El virrey','El presidente','El alcalde'],'Por eso esa época se llama Virreinato. Duró casi 300 años.'],
  ['C','¿Cuál de estos alimentos ya existía en el Perú antes de los españoles?',['La papa','La uva','El trigo'],'La papa nació en los Andes y hoy se come en todo el mundo. La uva y el trigo los trajeron los españoles.'],
  ['S','¿Qué instrumento de madera crearon los afroperuanos?',['El cajón','La quena','El violín'],'El cajón se toca sentado encima, golpeándolo con las manos. Es Patrimonio Cultural de la Nación.'],
- ['D','Edwin Vásquez ganó la primera medalla de oro olímpica del Perú en 1948. ¿En qué deporte?',['Tiro','Fútbol','Gimnasia'],'Ganó en Londres con la pistola libre a 50 metros. ¡Qué buena puntería!']]},
+ ['D','Edwin Vásquez ganó la primera medalla de oro olímpica del Perú en 1948. ¿En qué deporte?',['Tiro','Fútbol','Gimnasia'],'Ganó en Londres con la pistola libre a 50 metros. ¡Qué buena puntería!'],
+ ['L','¿Quién escribió las «Tradiciones peruanas»?',['Ricardo Palma','César Vallejo','Mariano Melgar'],'Son relatos cortos y divertidos sobre el pasado del Perú, muchos de la época del Virreinato. Palma también reconstruyó la Biblioteca Nacional.'],
+ ['M','¿Qué música peruana difunde por el mundo la cantante Susana Baca?',['La música afroperuana','La música de ópera','El rock'],'Con cajón y ritmos como el landó, Susana Baca ha ganado el premio Latin Grammy.']]},
 {n:'Causa limeña',t:'La Independencia',p:['Base de papa amarilla','Relleno de pollo y palta','Tapa con huevo y aceituna'],
  q:'Capas de papa amarilla prensada con limón y ají, rellenas de pollo o atún con palta y mayonesa. Se come fría.',
  h:'Se dice que su nombre viene del quechua kausay, «vida» o «sustento». También cuenta la tradición que se vendía para reunir dinero «por la causa», es decir, para apoyar la lucha por la Independencia.',
@@ -183,7 +196,9 @@ const L=[
  ['H','¿Quién encabezó con Túpac Amaru II la gran rebelión de 1780?',['Micaela Bastidas','Santa Rosa de Lima','María Reiche'],'Micaela Bastidas era su esposa. Organizaba a las tropas, los alimentos y los mensajes.'],
  ['H','¿Qué hacía el pescador José Olaya para ayudar a los patriotas?',['Llevaba mensajes nadando','Construía cañones','Dibujaba mapas'],'Nadaba entre Chorrillos y los barcos patriotas con cartas secretas. Nunca delató a sus compañeros.'],
  ['H','¿Qué batalla de 1824 aseguró la Independencia del Perú?',['La batalla de Ayacucho','La batalla de Arica','El combate de Angamos'],'Fue el 9 de diciembre de 1824. Antonio José de Sucre dirigió al ejército patriota.'],
- ['D','¿Cuántas veces ha ganado el Perú la Copa América de fútbol?',['Dos veces','Ninguna vez','Diez veces'],'La ganó en 1939 y en 1975. En la segunda jugaban Teófilo Cubillas y Hugo Sotil.']]},
+ ['D','¿Cuántas veces ha ganado el Perú la Copa América de fútbol?',['Dos veces','Ninguna vez','Diez veces'],'La ganó en 1939 y en 1975. En la segunda jugaban Teófilo Cubillas y Hugo Sotil.'],
+ ['L','¿Qué poeta arequipeño escribió yaravíes y luchó por la Independencia?',['Mariano Melgar','Mario Vargas Llosa','Abraham Valdelomar'],'Un yaraví es un canto triste de amor. Melgar se unió a los patriotas y murió muy joven, en 1815.'],
+ ['M','¿Qué instrumento tocaba el ayacuchano Raúl García Zárate?',['La guitarra','La trompeta','El tambor'],'Fue un maestro de la guitarra andina. Tocaba huaynos y yaravíes como si la guitarra cantara.']]},
 {n:'Lomo saltado',t:'Héroes y República',p:['Carne saltada','Papas fritas','Cebolla, tomate y arroz'],
  q:'Tiras de carne salteadas a fuego muy fuerte con cebolla, tomate, ají y sillao, servidas con papas fritas y arroz.',
  h:'Desde 1849 llegaron miles de trabajadores chinos al Perú. Trajeron el sillao y la técnica de saltear en wok. Al unirse con ingredientes peruanos nació este plato y toda una cocina: el chifa.',
@@ -194,7 +209,9 @@ const L=[
  ['H','¿Qué presidente abolió la esclavitud en el Perú en 1854?',['Ramón Castilla','Simón Bolívar','Miguel Grau'],'Abolir es terminar con algo. Desde entonces ninguna persona podía ser tratada como propiedad de otra.'],
  ['C','¿De qué país llegó la técnica de saltear del lomo saltado?',['De China','De Italia','De México'],'Los cocineros chinos saltean en wok, una sartén honda, moviendo rápido la comida sobre mucho fuego.'],
  ['G','¿Qué lago comparten el Perú y Bolivia?',['El lago Titicaca','El lago Junín','La laguna de Huacachina'],'Está en Puno, a más de 3800 metros de altura. Es el lago navegable más alto entre los grandes lagos del mundo.'],
- ['D','¿Qué futbolista peruano metió 10 goles en los Mundiales?',['Teófilo Cubillas','Claudio Pizarro','Jefferson Farfán'],'Hizo 5 goles en México 1970 y 5 en Argentina 1978. Le dicen «el Nene».']]},
+ ['D','¿Qué futbolista peruano metió 10 goles en los Mundiales?',['Teófilo Cubillas','Claudio Pizarro','Jefferson Farfán'],'Hizo 5 goles en México 1970 y 5 en Argentina 1978. Le dicen «el Nene».'],
+ ['L','¿Qué poeta de Santiago de Chuco escribió «Los heraldos negros»?',['César Vallejo','Ricardo Palma','Ciro Alegría'],'Vallejo nació en La Libertad y es uno de los poetas más importantes del idioma español.'],
+ ['M','¿Quién compuso el vals criollo «El plebeyo»?',['Felipe Pinglo','Daniel Alomía Robles','José Bernardo Alcedo'],'Felipe Pinglo vivió en los Barrios Altos de Lima. Sus valses hablaban de la gente trabajadora.']]},
 {n:'Pollo a la brasa',t:'El Perú en el deporte',p:['Pollo dorado','Papas fritas','Ensalada y cremas'],
  q:'Pollo marinado con especias que gira sobre las brasas hasta quedar dorado y jugoso. Se sirve con papas fritas, ensalada y cremas.',
  h:'Nació cerca de 1950 en Chaclacayo, en Lima, cuando el suizo Roger Schuler empezó a asar pollos en su restaurante. Con Franz Ulrich creó un horno que hacía girar muchos pollos a la vez.',
@@ -205,7 +222,9 @@ const L=[
  ['D','Angélica Espinoza ganó el oro en los Paralímpicos de Tokio y París. ¿En qué deporte?',['Parataekwondo','Paranatación','Tenis de mesa'],'Ganó en los Juegos de Tokio 2020 y repitió en París 2024. ¡Dos veces campeona paralímpica!'],
  ['D','¿Qué equipo del Cusco ganó la Copa Sudamericana en 2003?',['Cienciano','Universitario','Alianza Lima'],'Le ganó la final a River Plate de Argentina. Fue el primer club peruano en ganar una copa internacional.'],
  ['D','Kina Malpartida fue campeona mundial en 2009. ¿En qué deporte?',['Boxeo','Ajedrez','Surf'],'Ganó el título en el Madison Square Garden de Nueva York y animó a muchas chicas a practicar boxeo.'],
- ['C','¿Cómo se cocina el pollo a la brasa?',['Girando sobre brasas','Hervido en agua','Congelado con limón'],'Al girar, el calor llega a todos lados por igual. Por eso queda dorado por fuera y jugoso por dentro.']]},
+ ['C','¿Cómo se cocina el pollo a la brasa?',['Girando sobre brasas','Hervido en agua','Congelado con limón'],'Al girar, el calor llega a todos lados por igual. Por eso queda dorado por fuera y jugoso por dentro.'],
+ ['L','¿De qué trata «Paco Yunque», el cuento de César Vallejo?',['De un niño en su primer día de escuela','De un viaje a la Luna','De un partido de fútbol'],'A Paco lo molesta un niño rico, y su amigo Paco Fariña lo defiende. Nos enseña a no aceptar los abusos.'],
+ ['M','¿Qué tipo de música canta el peruano Juan Diego Flórez?',['Ópera','Cumbia','Huayno'],'Es tenor, una voz aguda de hombre. Nació en Lima y canta en los teatros más importantes del mundo.']]},
 {n:'Picarones',t:'Los símbolos de la patria',p:['Primeros picarones','Más picarones','Miel de chancaca'],
  q:'Aros fritos y crocantes hechos con masa de zapallo y camote, bañados con miel de chancaca. ¡El postre de la fiesta!',
  h:'En el Virreinato, los buñuelos que trajeron los españoles se mezclaron con el zapallo y el camote peruanos. Las cocineras afroperuanas los hicieron famosos en las calles de Lima.',
@@ -216,7 +235,9 @@ const L=[
  ['S','¿Quién compuso la música del Himno Nacional?',['José Bernardo Alcedo','Chabuca Granda','Felipe Pinglo'],'José Bernardo Alcedo hizo la música y José de la Torre Ugarte escribió la letra, en 1821.'],
  ['S','¿Cuál es la flor nacional del Perú?',['La cantuta','El girasol','El tulipán'],'La cantuta crece en los Andes. Los incas la apreciaban mucho y la llamaban flor sagrada.'],
  ['G','¿Cuántos departamentos tiene el Perú, sin contar la Provincia Constitucional del Callao?',['24','12','50'],'Son 24 departamentos y la Provincia Constitucional del Callao. ¿Cuántos conoces?'],
- ['C','¿Con qué miel se bañan los picarones?',['Miel de chancaca','Miel de maple','Miel de maíz'],'La chancaca se hace con jugo de caña de azúcar. Se derrite con canela, clavo y cáscara de naranja.']]}
+ ['C','¿Con qué miel se bañan los picarones?',['Miel de chancaca','Miel de maple','Miel de maíz'],'La chancaca se hace con jugo de caña de azúcar. Se derrite con canela, clavo y cáscara de naranja.'],
+ ['L','¿Quién fue el decimista que escribió «Ritmos negros del Perú»?',['Nicomedes Santa Cruz','José María Arguedas','Inca Garcilaso de la Vega'],'Una décima es un poema de diez versos. Nicomedes Santa Cruz dio a conocer la cultura afroperuana con las suyas.'],
+ ['M','¿Qué se celebra en el Perú cada 31 de octubre con valses y guitarras?',['El Día de la Canción Criolla','El Día de la Bandera','La fiesta de San Juan'],'Ese día se cantan valses, polcas y marineras. ¡Y los picarones y anticuchos no pueden faltar!']]}
 ];
 
 /* ---------- Dibujos ---------- */
@@ -276,7 +297,7 @@ const ART=[
 ];
 const PL=[['#fff','#d8ecee'],['#c9703a','#9c4c22'],['#d9b27a','#a97b41'],['#fff','#cfe0c8'],['#c9703a','#9c4c22'],['#33363d','#1f2126'],['#fff','#cfdcec'],['#fff','#e2dcd2'],['#fff','#f0d5c4'],['#1fa3a0','#137a78']];
 const cache=ART.map((f,i)=>{sd=i*977+31;return f()});
-const dish=(i,n,pop)=>PLATE(...PL[i])+cache[i].map((s,k)=>k<n?`<g class="${pop===k?'pop':''}">${s}</g>`:'').join('')+cache[i].map((s,k)=>k>=n?`<g class="ghost">${s}</g>`:'').join('');
+const dish=(i,n,pop)=>PLATE(...PL[i])+cache[i].map((s,k)=>k<n?`<g class="${pop===k?'pop':''}">${s}</g>`:'').join('')+cache[i].map((s,k)=>k>=n?`<g class="ghost${i===5?' lt':''}">${s}</g>`:'').join('');
 
 /* ---------- Bandera: 27 franjas + 3 partes del escudo ---------- */
 const SH=[
@@ -297,11 +318,21 @@ const flag=(n,anim)=>{let s='<rect x="0" y="0" width="7" height="208" rx="3" fil
 const KEY='plato-a-plato-v1';
 let st,snd=true,ans=null,ord=[],anim=-1;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fresh=()=>({lv:0,got:0,q:queue(0),miss:[],first:0});
-function queue(l){const seen={},a=[],b=[];for(const i of shuf(L[l].k.map((_,i)=>i))){const c=L[l].k[i][0];(seen[c]?b:a).push(i);seen[c]=1}return a.concat(b)}
-const valid=s=>s&&Number.isInteger(s.lv)&&s.lv>=0&&s.lv<=10&&s.got>=0&&s.got<=3&&Array.isArray(s.miss)&&Array.isArray(s.q)&&(s.lv===10||(s.q.length&&s.q.every(i=>L[s.lv].k[i])));
+// Primera partida: orden de la historia. Las siguientes: platos mezclados (Picarones y el escudo cierran siempre) y primero las preguntas no vistas.
+const BASE=[0,1,2,3,4,5,6,7,8,9];
+const fresh=old=>{let ord=BASE;if(old){do ord=[...shuf(BASE.slice(0,9)),9];while(ord[0]===old.ord[0]||ord.every((d,i)=>d===old.ord[i]))}
+ const s={lv:0,got:0,ord,seen:old?old.seen:[],miss:[],first:0};s.q=queue(ord[0],s);return s};
+function queue(d,s){
+ const all=shuf(L[d].k.map((_,i)=>i)),was=i=>s.seen.includes(d+'-'+i),nw=all.filter(i=>!was(i)),cat={},a=[],b=[];
+ for(const i of nw){const c=L[d].k[i][0];(cat[c]?b:a).push(i);cat[c]=1}
+ const res=[...a,...b,...all.filter(was)];
+ if(nw.length<=3)s.seen=s.seen.filter(t=>!t.startsWith(d+'-'));
+ return res}
+const D=()=>st.ord[Math.min(st.lv,9)];
+const fix=s=>{if(!s||typeof s!=='object')return s;if(!Array.isArray(s.ord)||[...s.ord].sort((a,b)=>a-b).join()!==BASE.join())s.ord=BASE;if(!Array.isArray(s.seen))s.seen=[];return s};
+const valid=s=>s&&Number.isInteger(s.lv)&&s.lv>=0&&s.lv<=10&&s.got>=0&&s.got<=3&&Array.isArray(s.miss)&&Array.isArray(s.q)&&(s.lv===10||(s.q.length&&s.q.every(i=>L[s.ord[s.lv]].k[i])));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}};
+const load=()=>{try{const s=fix(JSON.parse(localStorage.getItem(KEY)));return valid(s)?s:null}catch(e){return null}};
 
 let ac;const tone=(fs,d=.13,t='triangle')=>{if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*d;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d*1.7);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d*1.8)})}catch(e){}};
 const talk=window.speechSynthesis;
@@ -316,24 +347,25 @@ const infoTxt=i=>{const d=L[i];return`${d.n}. ${d.q} Su historia. ${d.h} ¿Sabí
 const painted=()=>Math.min(30,st.lv*3+st.got);
 
 function table(){
- const f=st.lv===10,i=Math.min(st.lv,9);
+ const f=st.lv===10,i=D();
  document.body.classList.toggle('fin',f);
  $('flag').innerHTML=flag(painted(),anim);
  $('flag').setAttribute('aria-label',`Bandera del Perú: ${painted()} de 30 partes pintadas`);
  if(!f){$('plate').innerHTML=dish(i,st.got,anim>=0?st.got-1:-1);$('plate').setAttribute('aria-label',`${L[i].n}: ${st.got} de 3 partes servidas`);
  $('parts').innerHTML=L[i].p.map((p,k)=>`<li class="${k<st.got?'y':''}">${p}</li>`).join('')}
- $('album').innerHTML=L.map((d,k)=>{const dn=k<st.lv||(k===st.lv&&st.got===3);return`<button data-k="${k}" class="${dn?'done':k===st.lv?'now':''}" ${dn?'':'disabled'}><svg viewBox="0 25 400 340" aria-hidden="true">${dish(k,dn?3:0)}</svg>${k+1}. ${d.n}${dn?'':k===st.lv?'<br>Estás aquí':'<br>Por descubrir'}</button>`}).join('');
+ $('album').innerHTML=st.ord.map((id,k)=>{const d=L[id],dn=k<st.lv||(k===st.lv&&st.got===3);return`<button data-k="${id}" class="${dn?'done':k===st.lv?'now':''}" ${dn?'':'disabled'}><svg viewBox="0 25 400 340" aria-hidden="true">${dish(id,dn?3:0)}</svg>${k+1}. ${d.n}${dn?'':k===st.lv?'<br>Estás aquí':'<br>Por descubrir'}</button>`}).join('');
  anim=-1;
 }
 function ask(){
- const l=L[st.lv],[c,q,o,x]=l.k[st.q[0]];ans=null;ord=shuf([0,1,2]);
+ const l=L[D()],[c,q,o,x]=l.k[st.q[0]];ans=null;ord=shuf([0,1,2]);
  $('panel').innerHTML=`<p class="lv">Plato ${st.lv+1} de 10: ${l.n}. ${l.t}</p><div class="top"><span class="tag" style="background:${CAT[c][1]}">${CAT[c][0]}</span>${sayBtn}</div><h2 id="q" tabindex="-1">${q}</h2><div class="ops">${ord.map(i=>`<button data-o="${i}">${o[i]}</button>`).join('')}</div><div id="fb"></div>`;
  if(sayBtn)$('say').onclick=()=>say(ans===null?`${q} ${ord.map((i,k)=>`${['Primera','Segunda','Tercera'][k]}: ${o[i]}.`).join(' ')}`:`${o[0]}. ${x}`);
  document.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>pick(+b.dataset.o));
 }
 function pick(i){
  if(ans!==null)return;ans=i;hush();
- const l=L[st.lv],id=st.q[0],[c,q,o,x]=l.k[id],ok=i===0,tag=st.lv+'-'+id;
+ const l=L[D()],id=st.q[0],[c,q,o,x]=l.k[id],ok=i===0,tag=D()+'-'+id;
+ if(!st.seen.includes(tag))st.seen.push(tag);
  document.querySelectorAll('.ops button').forEach(b=>{const k=+b.dataset.o;b.disabled=true;b.classList.add(k===0?'good':k===i?'bad':'dim')});
  let title,msg=x;
  if(ok){if(!st.miss.includes(tag))st.first++;anim=painted();st.q.push(st.q.shift());st.got++;title=['¡Muy bien!','¡Excelente!','¡Eso es!'][st.got-1];msg+=` <strong>Serviste: ${l.p[st.got-1].toLowerCase()}.</strong>`;tone(st.got===3?[523,659,784,1047]:[523,784])}
@@ -345,18 +377,18 @@ function pick(i){
  if(ok){scrollTo({top:0,behavior:'smooth'});setTimeout(show,1500)}else show();
 }
 function plate(){
- const i=st.lv,last=i===9;
- $('panel').innerHTML=`<div class="top"><span class="tag" style="background:#12703f">¡Plato completo!</span>${sayBtn}</div><h2 id="q" tabindex="-1">${L[i].n}</h2>${info(i)}<button class="go" id="next">${last?'Ver mi bandera completa':'Siguiente plato: '+L[i+1].n}</button>`;
+ const i=D(),last=st.lv===9;
+ $('panel').innerHTML=`<div class="top"><span class="tag" style="background:#12703f">¡Plato completo!</span>${sayBtn}</div><h2 id="q" tabindex="-1">${L[i].n}</h2>${info(i)}<button class="go" id="next">${last?'Ver mi bandera completa':'Siguiente plato: '+L[st.ord[st.lv+1]].n}</button>`;
  if(sayBtn)$('say').onclick=()=>say(infoTxt(i));
- $('next').onclick=()=>{hush();st.lv++;st.got=0;st.q=last?[]:queue(st.lv);save();view(true);if(last){party(90);tone([523,523,659,784,659,784,1047],.18)}};
+ $('next').onclick=()=>{hush();st.lv++;st.got=0;st.q=last?[]:queue(D(),st);save();view(true);if(last){party(90);tone([523,523,659,784,659,784,1047],.18)}};
 }
 function final(){
  const rep=st.miss.map(t=>t.split('-').map(Number)).filter(([a,b])=>L[a]?.k[b]).map(([a,b])=>`<li>${L[a].k[b][1]} <strong>${L[a].k[b][2][0]}</strong></li>`).join('');
- $('panel').innerHTML=`<h2 id="q" tabindex="-1">¡Pintaste toda la bandera!</h2><div class="info"><p class="lead">Completaste los 10 platos y viajaste por la historia del Perú. Acertaste 30 preguntas${st.miss.length?` y te ${st.miss.length===1?'queda 1':'quedan '+st.miss.length} para repasar`:' ¡sin fallar ninguna!'}.</p><p style="margin-top:10px">La bandera con el escudo al centro se llama Pabellón Nacional. ¡Felicitaciones, campeón o campeona del Perú!</p>${rep?`<h3>Para repasar en familia</h3><ul class="rep">${rep}</ul>`:''}</div><button class="go" id="next">Jugar otra vez</button><p style="margin-top:12px;font-size:15px;font-weight:500">La próxima partida puede traer preguntas distintas.</p>`;
+ $('panel').innerHTML=`<h2 id="q" tabindex="-1">¡Pintaste toda la bandera!</h2><div class="info"><p class="lead">Completaste los 10 platos y viajaste por la historia del Perú. Acertaste 30 preguntas${st.miss.length?` y te ${st.miss.length===1?'queda 1':'quedan '+st.miss.length} para repasar`:' ¡sin fallar ninguna!'}.</p><p style="margin-top:10px">La bandera con el escudo al centro se llama Pabellón Nacional. ¡Felicitaciones, campeón o campeona del Perú!</p>${rep?`<h3>Para repasar en familia</h3><ul class="rep">${rep}</ul>`:''}</div><button class="go" id="next">Jugar otra vez</button><p style="margin-top:12px;font-size:15px;font-weight:500">La próxima partida trae los platos en otro orden y otras preguntas.</p>`;
  $('next').onclick=restart;
 }
 function view(mv){table();st.lv===10?final():st.got===3?(plate(),mv&&party(40)):ask();if(mv){$('q').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}}
-function restart(){st=fresh();save();view(true)}
+function restart(){st=fresh(st);save();view(true)}
 
 const dlg=$('dlg');
 $('album').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=+b.dataset.k;
@@ -364,7 +396,7 @@ $('album').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 $('rst').onclick=()=>{dlg.innerHTML='<h2>¿Empezar de nuevo?</h2><p style="margin-top:10px">Se borrarán los platos servidos y la pintura de la bandera.</p><button class="go" id="si">Sí, empezar de nuevo</button><button class="go alt" id="cl">No, seguir jugando</button>';dlg.showModal();$('si').onclick=()=>{dlg.close();restart()};$('cl').onclick=()=>dlg.close()};
 $('snd').onclick=()=>{snd=!snd;$('snd').textContent='Sonido: '+(snd?'sí':'no');$('snd').setAttribute('aria-pressed',snd);if(!snd)hush()};
 
-const start=d=>{st=valid(d?.st)?d.st:load()||fresh();view()};
+const start=d=>{st=valid(fix(d?.st))?d.st:load()||fresh();view()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
